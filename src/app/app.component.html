@@ -1,0 +1,18 @@
+<div>
+  <nav class="navbar navbar-expand navbar-dark bg-dark">
+    <a routerLink="trace-list" class="navbar-brand" style="cursor:pointer">ETS</a>
+    <div class="navbar-nav mr-auto">
+      <li class="nav-item">
+        <a routerLink="add-trace" class="nav-link">Add Trace</a>
+      </li>
+      <li class="nav-item d-flex align-items-center">
+        <a routerLink="trace-list" class="nav-link">Trace List</a>
+      </li>
+    </div>
+  </nav>
+
+  <div class="container mt-3">
+    <router-outlet></router-outlet>
+  </div>
+  <app-footer></app-footer>
+</div>

@@ -1,0 +1,38 @@
+<div *ngIf="!submitted">
+  <h2>Add Trace</h2>
+  <form (ngSubmit)="saveTrace()" #traceForm="ngForm">
+    <div>
+      <label>Event Name:</label>
+      <input [(ngModel)]="trace.eventName" name="eventName" required />
+    </div>
+    <div>
+      <label>Event Type:</label>
+      <input [(ngModel)]="trace.eventType" name="eventType" required />
+    </div>
+    <div>
+      <label>Trace ID:</label>
+      <input [(ngModel)]="trace.traceId" name="traceId" />
+    </div>
+    <div>
+      <label>Span ID:</label>
+      <input [(ngModel)]="trace.spanId" name="spanId" />
+    </div>
+    <div>
+      <label>Entry Log:</label>
+      <input [(ngModel)]="trace.entryLog" name="entryLog" />
+    </div>
+    <div>
+      <label>Exists Log:</label>
+      <input [(ngModel)]="trace.existsLog" name="existsLog" />
+    </div>
+    <div>
+      <label>Error Log:</label>
+      <input [(ngModel)]="trace.errorLog" name="errorLog" />
+    </div>
+    <button type="submit">Save</button>
+  </form>
+</div>
+<div *ngIf="submitted">
+  <h3>Trace added successfully!</h3>
+  <button (click)="newTrace()">Add Another</button>
+</div>

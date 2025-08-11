@@ -1,0 +1,54 @@
+/* Make the container scrollable and ensure SVG can expand fully */
+/* Make the container scrollable and ensure SVG can expand fully */
+body {
+  background: linear-gradient(120deg, #e0eafc 0%, #cfdef3 100%);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  min-height: 100vh;
+}
+
+.trace-graph-container {
+  width: 100%;
+  max-width: 100vw;
+  margin: 32px 0 24px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 32px 0 rgba(60, 72, 88, 0.15), 0 1.5px 4px 0 rgba(60, 72, 88, 0.08);
+  padding: 24px 0 24px 0;
+  min-height: 320px;
+  max-height: 80vh;
+  position: relative;
+  transition: box-shadow 0.3s, max-height 0.3s, min-height 0.3s;
+}
+
+
+.trace-graph-container:hover {
+  box-shadow: 0 12px 48px 0 rgba(60, 72, 88, 0.22), 0 2px 8px 0 rgba(60, 72, 88, 0.12);
+}
+
+svg {
+  width: 100%;
+  min-width: 0;
+  min-height: 320px;
+  display: block;
+  background: linear-gradient(90deg, #f8fafc 60%, #e9f1fb 100%);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px 0 rgba(60, 72, 88, 0.07);
+}
+svg {
+  width: 100%;
+  min-width: 0;
+  min-height: 200px;
+  display: block;
+}
+circle {
+  stroke: #343a40;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 2px 6px #b3c6e0);
+}
+text {
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  font-weight: bold;
+  letter-spacing: 0.02em;
+}
