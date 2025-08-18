@@ -18,8 +18,33 @@ export class TraceListComponent implements OnInit {
 
   // Pagination removed
 
-  selectedGraphTrace: Trace | null = null;
+    // Pagination
+    pageSize = 5;
+    currentPage = 1;
+    get totalPages(): number {
+      return Math.ceil(this.top10Traces.length / this.pageSize);
+    }
+    getPagedTraces(): Trace[] {
+      const start = (this.currentPage - 1) * this.pageSize;
+      return this.top10Traces.slice(start, start + this.pageSize);
+    }
+    prevPage() {
+      if (this.currentPage > 1) {
+        this.currentPage--;
+      }
+    }
+    nextPage() {
+      if (this.currentPage < this.totalPages) {
+        this.currentPage++;
+      }
+    }
+    goToPage(page: number) {
+      if (page >= 1 && page <= this.totalPages) {
+        this.currentPage = page;
+      }
+    }
 
+  selectedGraphTrace: Trace | null = null;
   constructor(private traceService: TraceService) { }
 
   ngOnInit(): void {

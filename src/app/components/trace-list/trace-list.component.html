@@ -40,8 +40,25 @@
           </tr>
         </tbody>
       </table>
-  <!-- Pagination removed: showing all rows from traces -->
-  <!-- Selected Trace Details view disabled -->
+    <div class="d-flex justify-content-center align-items-center mt-3">
+      <button class="btn btn-secondary mr-2"
+              (click)="prevPage()"
+              [disabled]="currentPage === 1">
+        Prev
+      </button>
+      <ng-container *ngFor="let page of [].constructor(totalPages); let i = index">
+        <button class="btn btn-outline-primary mx-1"
+                [class.active]="currentPage === i + 1"
+                (click)="goToPage(i + 1)">
+          {{i + 1}}
+        </button>
+      </ng-container>
+      <button class="btn btn-secondary ml-2"
+              (click)="nextPage()"
+              [disabled]="currentPage === totalPages">
+        Next
+      </button>
+    </div>
     </div>
   </div>
   <!-- Show Trace Graph below the table, using filteredTraces -->
