@@ -42,6 +42,10 @@ export class TraceService {
     return this.http.get<Trace[]>(`${baseUrl}?eventName=${eventName}`);
   }
 
+  findTop10Traces(): Observable<Trace[]> {
+    return this.http.get<Trace[]>(`${baseUrl}`+'/top10-unique-traceids');
+  }
+
   findByEventByTraceId(traceId: string): Observable<Trace[]> {
     return this.http.get<Trace[]>(`${baseUrl}?traceId=${traceId}`);
   }
